@@ -1,6 +1,8 @@
 public class RedQ1 {
     /**
-     * Given a reference to a head node in a linked list of integers, return the sum of all the elements in the list at odd indexes. Assume the head is at index 0.
+     * Given a reference to a head node in a linked list of integers, 
+     * return the sum of all the elements in the list at odd indexes. 
+     * Assume the head is at index 0.
      * Example:
      *   4 -> 8 -> 15 -> 16 -> 23 -> 42 -> 11 -> 29 -> 34
      *   Expected answer: 95
@@ -13,6 +15,23 @@ public class RedQ1 {
      * @return the sum of the elements at odd indexes
      */
     public static int oddIndexSum(ListNode head) {
-        return -1;
+        //sum of elements at odd indexes
+        //1st element is head.next
+        if (head == null) {
+            return 0;
+        }
+        ListNode current = head;
+        int sum = 0;
+        if (current.next != null) {
+            current = current.next; //1st odd index
+            sum += current.data; //1st odd index is now current.
+        }//1 >n> 3
+        while (current != null) {
+            if (current.next.next != null) {
+                sum += current.data;
+            }
+            current = current.next.next;
+        }
+        return sum;
     }
 }
