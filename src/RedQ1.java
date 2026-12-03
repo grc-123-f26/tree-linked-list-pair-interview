@@ -13,6 +13,28 @@ public class RedQ1 {
      * @return the sum of the elements at odd indexes
      */
     public static int oddIndexSum(ListNode head) {
-        return -1;
+
+        //ListNode current = head
+        // int index = 0
+        // int sum = 0
+
+        // while current != null
+        //. if index % 2 != 0
+        //.. sum += current.value
+        //. current = current.next
+        //. index ++
+
+        // return sum;
+
+        ListNode current = head;
+        int index = 0;
+        int sum = 0;
+
+        while(current != null){
+            if(index % 2 != 0) sum += current.data;
+            current = current.next;
+            index ++;
+        }
+        return sum;
     }
 }
