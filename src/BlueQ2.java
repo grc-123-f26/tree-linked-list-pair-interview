@@ -1,3 +1,6 @@
+import java.util.Set;
+import java.util.HashSet;
+
 public class BlueQ2 {
     /**
      * Returns which has a higher range: a given linked list or a given tree.
@@ -32,8 +35,60 @@ public class BlueQ2 {
      * @return "list" if the list has a bigger range, "tree" otherwise
      */
     public static String biggerRange(ListNode head, TreeNode root) {
-        return null;
+        int listLargest = head.data;
+        int listSmallest = head.data;
+
+        ListNode current = head;
+        while(current != null)
+        {
+            if(current.data < listSmallest)
+            {
+                listSmallest = current.data;
+            }
+
+            if(current.data > listLargest)
+            {
+                listLargest = current.data;
+            }
+            current = current.next;
+        }
+
+        int listRange = listLargest - listSmallest;
+
+        Set<Integer> values = new HashSet<>();
+        int treeSmallest = Integer.MAX_VALUE;
+        int treeLargest = Integer.MIN_VALUE;
+        getTreeValues(root, values);
+
+        for(int value : values)
+        {
+            if(value < treeSmallest)
+            {
+                treeSmallest = value;
+            }
+
+            if(value > treeLargest)
+            {
+                treeLargest = value;
+            }
+        }
+
+        int treeRange = treeLargest - treeSmallest;
+
+        if(listRange > treeRange)
+        {
+            return "list";
+        }
+        
+        return "tree";
     }
+    
+    public static void getTreeValues(TreeNode root, Set<Integer> values)
+    {
+        if(root == null) return;
 
-
+        values.add(root.data);
+        getTreeValues(root.left, values);
+        getTreeValues(root.right, values);
+    }
 }
