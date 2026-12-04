@@ -28,6 +28,47 @@ public class RedQ2 {
      * @return "list" if the list has a bigger average, "tree" if the tree has a bigger average
      */
     public static String biggerAverage(ListNode head, TreeNode root) {
-        return null;
+        String str = "";
+        double listAvg = getListAverage(head);
+        double treeAvg = getTreeAverage(root);
+        if (listAvg > treeAvg) {
+            str = "list";
+        } else if (listAvg < treeAvg) {
+            str = "tree";
+        } 
+ 
+        return str;
+    }
+
+    private static double getListAverage(ListNode head) {
+        int count = 0;
+        int sum = 0;
+        while (head != null) {
+            sum += head.data;
+            head = head.next;
+            count++;
+        }
+
+        double listAvg = 1.0 * sum / count;
+        return listAvg;
+    }
+
+    private static double getTreeAverage(TreeNode root) {
+        int count = 0;
+        int sum = 0;
+
+        return 1.0 * getSum(root, sum) / countNodes(root, count);
+    }
+
+    private static int countNodes(TreeNode root, int count) {
+        if (root == null) return count;
+        count++;
+        return countNodes(root.left, count) + countNodes(root.right, count) + 1;
+    }
+
+    private static int getSum(TreeNode root, int sum) {
+        if (root == null) return sum;
+        sum += root.data;
+        return getSum(root.left, sum) + getSum(root.right, sum) + sum;
     }
 }
