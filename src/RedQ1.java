@@ -12,7 +12,22 @@ public class RedQ1 {
      * @param head the had of the linked list
      * @return the sum of the elements at odd indexes
      */
-    public static int oddIndexSum(ListNode head) {
-        return -1;
+   public static int oddIndexSum(ListNode head) {
+    int sum = 0;
+    int index = 0;
+
+    while (head != null) {
+        if (index % 2 == 1) {
+            sum += head.data;
+        }
+
+        head = head.next;
+        index++;
     }
+
+    return sum;
+}
+    // Time complexity: O(n), where n is the number of nodes in the linked list. complexity: O(1).
+
+  
 }
