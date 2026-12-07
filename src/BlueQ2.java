@@ -32,7 +32,40 @@ public class BlueQ2 {
      * @return "list" if the list has a bigger range, "tree" otherwise
      */
     public static String biggerRange(ListNode head, TreeNode root) {
-        return null;
+        int listMax = head.data;
+        int listMin = head.data;
+        ListNode curr = head.next;
+
+        while(curr != null) {
+            if(curr.data > listMax) listMax = curr.data;
+            if(curr.data < listMin) listMin = curr.data;
+            curr = curr.next;
+        }
+
+        int listRange = listMax - listMin;
+
+        int treeRange = treeMax(root) - treeMin(root);
+
+        if(listRange > treeRange) {
+            return "list";
+        } else {
+            return "tree";
+        }
+        
+    }
+
+    private static int treeMax(TreeNode node) {
+        if(node == null) return Integer.MIN_VALUE;
+        int leftMax = treeMax(node.left);
+        int rightMax = treeMax(node.right);
+        return Math.max(node.data, Math.max(leftMax, rightMax));
+    }
+
+     private static int treeMin(TreeNode node) {
+        if(node == null) return Integer.MAX_VALUE;
+        int leftMin = treeMin(node.left);
+        int rightMin = treeMin(node.right);
+        return Math.min(node.data, Math.min(leftMin, rightMin));
     }
 
 
