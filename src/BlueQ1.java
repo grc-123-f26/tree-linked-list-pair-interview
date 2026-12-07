@@ -23,6 +23,11 @@ public class BlueQ1 {
      * @return the sum of the even leaf nodes
      */
     public static int evenLeafSum(TreeNode root) {
-        return -1;
+        if (root == null) return 0;
+        if (root.left == null && root.right == null) {
+            return root.data % 2 == 0 ? root.data : 0;
+        }
+
+        return evenLeafSum(root.left) + evenLeafSum(root.right);
     }
 }
