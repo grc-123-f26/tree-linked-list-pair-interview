@@ -22,15 +22,13 @@ public class RedQ1 {
         }
         ListNode current = head;
         int sum = 0;
-        if (current.next != null) {
-            current = current.next; //1st odd index
-            sum += current.data; //1st odd index is now current.
-        }//1 >n> 3
+        int index = 0;
         while (current != null) {
-            if (current.next.next != null) {
+            if (index % 2 != 0) {
                 sum += current.data;
             }
-            current = current.next.next;
+            index++;
+            current = current.next;
         }
         return sum;
     }
