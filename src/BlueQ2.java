@@ -32,8 +32,57 @@ public class BlueQ2 {
      * @return "list" if the list has a bigger range, "tree" otherwise
      */
     public static String biggerRange(ListNode head, TreeNode root) {
-        return null;
+        //return what has the biggerRange (not biggest number!)
+    // ===== LIST's RANGE ===== //
+        //find smallest & largest values
+        if(head == null) {return null;}
+        ListNode current = head;
+        int smallest = head.data;
+        int largest = head.data;
+        while (current != null) {
+            if (current.data < smallest) {
+                smallest = current.data;
+            }
+            if (current.data > largest) {
+                largest = current.data;
+            }
+            current = current.next;
+        } // get the range of the given list
+        int listRange = largest - smallest;
+        //get range of tree
+        int treeRange = largestTreeNode(root) - smallestTreeNode(root);
+        if (treeRange > listRange) {return "tree";}
+        else {return "list";}
     }
 
+    private static int smallestTreeNode(TreeNode root) {
+    // ===== TREE's RANGE ===== //
+        if (root == null) {return Integer.MAX_VALUE;}
+        int smallestTNode = root.data;
+
+        int left = smallestTreeNode(root.left);
+        int right = smallestTreeNode(root.right);
+        if (left < smallestTNode) {
+            smallestTNode = left;
+        } 
+        if (right < smallestTNode) {
+            smallestTNode = right;
+        }
+        return smallestTNode;
+    }
+    private static int largestTreeNode(TreeNode root) {
+        if (root == null) {return Integer.MIN_VALUE;}
+        int largestTNode = root.data;
+
+        int left = largestTreeNode(root.left);
+        int right = largestTreeNode(root.right);
+        if (largestTNode < left) {
+            largestTNode = left;
+        } 
+        if(largestTNode < right) {
+            largestTNode = right;
+        }
+        return largestTNode;
+    }
 
 }
