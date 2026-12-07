@@ -32,8 +32,52 @@ public class BlueQ2 {
      * @return "list" if the list has a bigger range, "tree" otherwise
      */
     public static String biggerRange(ListNode head, TreeNode root) {
-        return null;
+        int largest = head.data;
+        int smallest = head.data;
+
+        ListNode current = head;
+
+        while (current != null) {
+            if (current.data > largest) {
+                largest = current.data;
+            }
+
+            if (current.data < smallest) {
+                smallest = current.data;
+            }
+
+            current = current.next;
+        }
+
+        int listRange = largest - smallest;
+
+        int[] minMax = {root.data, root.data};
+
+        helperDfs(root, minMax);
+
+        int treeRange = minMax[1] - minMax[0];
+
+        if (listRange > treeRange) {
+            return "list";
+        } else {
+            return "tree";
+        }
     }
 
+    public static void helperDfs(TreeNode root, int[] minMax) {
+        if (root == null) {
+            return;
+        }
 
+        if (root.data > minMax[1]) {
+            minMax[1] = root.data;
+        }
+
+        if (root.data < minMax[0]) {
+            minMax[0] = root.data;
+        }
+
+        helperDfs(root.left, minMax);
+        helperDfs(root.right, minMax);
+    }
 }

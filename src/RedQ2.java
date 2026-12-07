@@ -27,7 +27,42 @@ public class RedQ2 {
      * @param root the root of the tree
      * @return "list" if the list has a bigger average, "tree" if the tree has a bigger average
      */
-    public static String biggerAverage(ListNode head, TreeNode root) {
-        return null;
+   public static String biggerAverage(ListNode head, TreeNode root) {
+        int sum = 0;
+        int size = 0;
+
+        ListNode current = head;
+
+        while (current != null) {
+            sum += current.data;
+            size++;
+            current = current.next;
+        }
+
+        double averageList = (double) sum / size;
+
+        int[] sumCount = {0, 0};
+
+        helperDfs(root, sumCount);
+
+        double averageTree = (double) sumCount[0] / sumCount[1];
+
+        if (averageList > averageTree) {
+            return "list";
+        } else {
+            return "tree";
+        }
+    }
+
+    public static void helperDfs(TreeNode root, int[] sumCount) {
+        if (root == null) {
+            return;
+        }
+
+        sumCount[0] += root.data;
+        sumCount[1]++;
+
+        helperDfs(root.left, sumCount);
+        helperDfs(root.right, sumCount);
     }
 }
