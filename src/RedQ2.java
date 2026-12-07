@@ -36,22 +36,29 @@ public class RedQ2 {
             
             listSum += curr.data;
             count++;
-
             curr = curr.next;
         }
 
-        double listAverage = listSum/count;
-        
-        return null;
+        double listAverage = (double) listSum/count;
+
+        double treeAvg = (double) sumTree(root) / countTree(root);
+
+        if(listAverage > treeAvg) {
+            return "list";
+        } else {
+            return "tree";
+        }
     }
 
-    private static int averageTree(TreeNode node, int v) {
+    private static int sumTree(TreeNode node) {
         if(node == null) return 0;
 
-        
-        averageTree(node.left, v);
-        averageTree(node.right, v);
+        return node.data + sumTree(node.left) + sumTree(node.right);
+    }
 
-        return averageTree(node.left, v) && averageTree(node.right, v);
+    private static int countTree(TreeNode node) {
+        if(node == null) return 0;
+
+        return 1 + countTree(node.left) + countTree(node.right);
     }
 }
